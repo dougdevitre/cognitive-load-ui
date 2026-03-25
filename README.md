@@ -1,3 +1,8 @@
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)
+![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)
+![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+
 # Cognitive Load Reducer UI Kit
 
 **Design system for stressed users**
@@ -76,7 +81,37 @@ npm install @justice-os/cognitive-load-ui
 
 ```tsx
 import { StepWizard, PlainLanguageToggle, CalmAlert } from '@justice-os/cognitive-load-ui';
+
+function CourtFilingForm() {
+  const steps = [
+    {
+      title: 'About You',
+      description: 'Basic contact information (2 fields)',
+      content: <PersonalInfoFields />,
+    },
+    {
+      title: 'What Happened',
+      description: 'Tell us about your case',
+      content: <CaseDetailsFields />,
+    },
+    {
+      title: 'Review & Submit',
+      description: 'Check everything before filing',
+      content: <ReviewSummary />,
+    },
+  ];
+
+  return (
+    <StepWizard
+      steps={steps}
+      onComplete={() => console.log('Filed!')}
+      allowSaveProgress={true}
+    />
+  );
+}
 ```
+
+See [`examples/step-wizard-demo.tsx`](./examples/step-wizard-demo.tsx) for a full working example.
 
 ## Development
 
@@ -89,6 +124,40 @@ npm run test      # Run tests
 npm run build     # Build for production
 ```
 
+## Roadmap
+
+| Feature | Status |
+|---------|--------|
+| StepWizard component with progress tracking | Done |
+| Calming color token system (WCAG AA) | Done |
+| PlainLanguageToggle for jargon/plain switching | In Progress |
+| CalmAlert notification patterns | In Progress |
+| Storybook documentation site | Planned |
+| Dark mode / high-contrast theme | Planned |
+
 ## License
 
 MIT -- see [LICENSE](./LICENSE) for details.
+
+---
+
+## Justice OS Ecosystem
+
+This repository is part of the **Justice OS** open-source ecosystem — 12 interconnected projects building the infrastructure for accessible justice technology.
+
+| Repository | Description |
+|-----------|-------------|
+| [justice-os](https://github.com/dougdevitre/justice-os) | Core modular platform — the foundation |
+| [mobile-court-access](https://github.com/dougdevitre/mobile-court-access) | Mobile-first court access kit |
+| [vetted-legal-ai](https://github.com/dougdevitre/vetted-legal-ai) | RAG engine with citation validation |
+| [court-doc-engine](https://github.com/dougdevitre/court-doc-engine) | TurboTax for legal filings |
+| [cognitive-load-ui](https://github.com/dougdevitre/cognitive-load-ui) | Design system for stressed users |
+| [multilingual-justice](https://github.com/dougdevitre/multilingual-justice) | Real-time legal translation |
+| [justice-api-gateway](https://github.com/dougdevitre/justice-api-gateway) | Interoperability layer for courts |
+| [justice-analytics](https://github.com/dougdevitre/justice-analytics) | Bias detection and disparity dashboards |
+| [evidence-timeline](https://github.com/dougdevitre/evidence-timeline) | Evidence timeline builder |
+| [digital-literacy-sim](https://github.com/dougdevitre/digital-literacy-sim) | Digital literacy simulator |
+| [pro-se-toolkit](https://github.com/dougdevitre/pro-se-toolkit) | Self-represented litigant tools |
+| [justice-components](https://github.com/dougdevitre/justice-components) | Reusable component library |
+
+> Built with purpose. Open by design. Justice for all.
